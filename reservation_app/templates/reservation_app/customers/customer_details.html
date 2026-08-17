@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Customer Details</title>
+</head>
+
+<body>
+
+    <h1>Customer Details</h1>
+
+    <hr>
+
+    <p>
+        <strong>First Name:</strong>
+        {{ customer.first_name }}
+    </p>
+
+    <p>
+        <strong>Last Name:</strong>
+        {{ customer.last_name }}
+    </p>
+
+    <p>
+        <strong>Email:</strong>
+        {{ customer.email }}
+    </p>
+
+    <p>
+        <strong>Phone:</strong>
+        {{ customer.phone }}
+    </p>
+
+    <hr>
+
+    <a href="{% url 'reservation_app:customer_update' customer.pk %}">
+        Edit Customer
+    </a>
+
+    <br><br>
+
+    <a href="{% url 'reservation_app:customer_delete' customer.pk %}">
+        Delete Customer
+    </a>
+
+    <br><br>
+
+    <a href="{% url 'reservation_app:customer_list' %}">
+        Back to Customers
+    </a>
+
+</body>
+</html>

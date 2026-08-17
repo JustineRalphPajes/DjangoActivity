@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Delete Customer</title>
+</head>
+<body>
+
+    <h1>Delete Customer</h1>
+
+    <p>
+        Are you sure you want to delete
+        <strong>{{ object }}</strong>?
+    </p>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <button type="submit">Yes, Delete</button>
+
+        <a href="{% url 'reservation_app:customer_list' %}">
+            Cancel
+        </a>
+    </form>
+
+</body>
+</html>

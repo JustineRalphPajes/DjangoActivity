@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Customers</title>
+</head>
+
+<body>
+
+    <h1>Customers</h1>
+
+    <a href="{% url 'reservation_app:customer_create' %}">
+        Add Customer
+    </a>
+
+    <hr>
+
+    {% for customer in customers %}
+
+        <h3>
+            {{ customer.first_name }}
+            {{ customer.last_name }}
+        </h3>
+
+        <p>Email: {{ customer.email }}</p>
+        <p>Phone: {{ customer.phone }}</p>
+
+        <a href="{% url 'reservation_app:customer_detail' customer.pk %}">
+            View
+        </a>
+
+        <a href="{% url 'reservation_app:customer_update' customer.pk %}">
+            Edit
+        </a>
+
+        <a href="{% url 'reservation_app:customer_delete' customer.pk %}">
+            Delete
+        </a>
+
+        <hr>
+
+    {% empty %}
+
+        <p>No customers found.</p>
+
+    {% endfor %}
+
+</body>
+</html>
